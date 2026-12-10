@@ -1,5 +1,5 @@
 package shelfwise.model;
 
-public enum Desktype {
+public enum DeskType {
     CIRCULATION, RESERVATION, ACADEMIC_SERVICES
 }
