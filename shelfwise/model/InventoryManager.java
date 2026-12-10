@@ -2,8 +2,8 @@ package shelfwise.model;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
-import java.util.Map;
 import java.util.HashMap;
+import java.util.Map;
 import java.util.Objects;
 
 public class InventoryManager {
@@ -30,18 +30,40 @@ public class InventoryManager {
 
     public boolean HasCopies(Map<Book,Integer> needed)
     {
+        for(Map.Entry<Book,Integer> entry : needed.entrySet())
+        {
+            Book book = entry.getKey();
+            int copiesRequested = entry.getValue();
+            int copiesInStock = inventory.getOrDefault(book, 0);
+            if(copiesRequested<copiesInStock)
+            {
+                return false; //not enough copies
+            }
+        }
         return true;
 
     }
 
 
-    public boolean RemoveCopies(Map<Book,Integer> needed)
-    { //throws InsufficientCopiesException
-        return true;
+    public void RemoveCopies(Map<Book,Integer> needed) throws InsufficientCopiesException
+    { 
+        if(!(HasCopies(needed)))
+        {
+            throw new InsufficientCopiesException("not enough copies to fullfill your request.");
+        }
+        for(Map.Entry<Book, Integer> entry: needed.entrySet())
+        {
+            Book book = entry.getKey();
+            int quantityRemoved = entry.getValue();
+            int quantityExists = inventory.getOrDefault(book, 0);
+            inventory.put(book, quantityExists-quantityRemoved);
+        }
+            
     }
 
     public void AddCopies(Book book, int count)
     {
+        
 
     }
 
@@ -61,10 +83,10 @@ public class InventoryManager {
         } 
     }
 
-    public int GetAvailableCopies(Book book)
+    /*public int GetAvailableCopies(Book book)
     {
-        return;
-    }
+       
+    }*/
 
     //made so others do not mess with the inventory itself but work with copy of it
     public Map<Book,Integer> getInverntorySnapshot()
