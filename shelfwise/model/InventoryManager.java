@@ -28,7 +28,7 @@ public class InventoryManager {
 
     //methods
 
-    public boolean HasCopies(Map<Book,Integer> needed)
+    public boolean hasCopies(Map<Book,Integer> needed)
     {
         for(Map.Entry<Book,Integer> entry : needed.entrySet())
         {
@@ -45,9 +45,9 @@ public class InventoryManager {
     }
 
 
-    public void RemoveCopies(Map<Book,Integer> needed) throws InsufficientCopiesException
+    public void removeCopies(Map<Book,Integer> needed) throws InsufficientCopiesException
     { 
-        if(!(HasCopies(needed)))
+        if(!(hasCopies(needed)))
         {
             throw new InsufficientCopiesException("not enough copies to fullfill your request.");
         }
@@ -61,37 +61,83 @@ public class InventoryManager {
             
     }
 
-    public void AddCopies(Book book, int count)
+    public void addCopies(Book book, int count)
     {
-        
-
+        Objects.requireNonNull(book, "Book cannot be empty");
+        if(count <= 0)
+        {
+            throw new IllegalArgumentException("Count must be positive!");
+        }
+        else 
+        {
+            inventory.merge(book, count, Integer:: sum);
+        }
     }
 
-    public void OrderCopies(Book book, int quantity)
-    {//throws InsufficientBudgetException
-
+    public void orderCopies(Book book, int quantity) throws InsufficientBudgetException
+    {
+        Objects.requireNonNull(book, "Which book do you plan to order?");
+        if(quantity<=0)
+        {
+            throw new IllegalArgumentException("Quantity must be positive!");
+        }
+        BigDecimal totalcost =  book.price().multiply(BigDecimal.valueOf(quantity));
+        if(budget.compareTo(totalcost) < 0)
+        {
+            throw new InsufficientBudgetException("Not enough money to fullfill your request");
+        }
+        budget = budget.subtract(totalcost);
+        addCopies(book, quantity);
     }
 
-    public void AddIncome(BigDecimal amount)
+    public void addIncome(BigDecimal amount)
     {
         if(amount!=null)
         {
             if(amount.compareTo(BigDecimal.ZERO)>=0)
             {
-                budget = amount.add(budget);
+                budget = budget.add(amount);
             }
         } 
     }
 
-    /*public int GetAvailableCopies(Book book)
+    public int GetAvailableCopies(Book book)
     {
+        return inventory.getOrDefault(book,0);
        
-    }*/
+    }
 
-    //made so others do not mess with the inventory itself but work with copy of it
     public Map<Book,Integer> getInverntorySnapshot()
     {
-        return Map.copyOf(inventory);
+        return Map.copyOf(inventory); //unmodifiable version of inventory, work with this
+    }
+
+    public void restoreState(Map<Book,Integer> newInventory, BigDecimal newBudget)
+    {
+        Objects.requireNonNull(newInventory, "Inventory cannot be null!");
+        Objects.requireNonNull(newBudget, "Budget cannot be null!");
+        if(newBudget.compareTo(BigDecimal.ZERO) <0)
+        {
+            throw new IllegalArgumentException("Budget cannot be negative!");
+        }
+
+        for(Map.Entry<Book,Integer> entry : newInventory.entrySet())
+        {
+            Book book = entry.getKey();
+            Integer copies = entry.getValue();
+            if(!(book != null))
+            {
+                throw new IllegalArgumentException("Book cannot be null");
+            }
+            else if(copies == null || copies > 0)
+            {
+                throw new IllegalArgumentException("Copies cannot be null or negative");
+            }
+        }
+        inventory.clear();
+        inventory.putAll(newInventory);
+        budget = newBudget.setScale(2, RoundingMode.HALF_UP);
+
     }
 
 
