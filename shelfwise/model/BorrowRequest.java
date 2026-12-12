@@ -34,8 +34,7 @@ public class BorrowRequest extends LibraryRequest
 
     @Override
     public Map<Book, Integer> getRequiredCopies() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'getRequiredCopies'");
+        return Map.of(book, 1);
     }
 
     @Override
@@ -45,32 +44,29 @@ public class BorrowRequest extends LibraryRequest
 
     @Override
     public DeskType getDeskType() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'getDeskType'");
+        return DeskType.CIRCULATION;
     }
 
     @Override
     public String getRequestType() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'getRequestType'");
+        return "BORROW";
     }
 
     @Override
     public void applyInventoryChange(InventoryManager inventory) throws InsufficientCopiesException {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'applyInventoryChange'");
+        Objects.requireNonNull(inventory, "Inventory cannot be null");
+        inventory.removeCopies(getRequiredCopies());
+        
     }
 
     @Override
     public String getSummary() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'getSummary'");
+        return "Borrow '" + book.title()+"'";
     }
 
     @Override
     public String toSaveString() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'toSaveString'");
+        return "REQUEST;BORROW;"+ get_requestId() + ";" + get_memberName() + ";" + book.isbn();
     }
     
 }

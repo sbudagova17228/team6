@@ -7,9 +7,9 @@ import java.util.Objects;
 
 public abstract class LibraryRequest 
 {
-    private final String requestId;
-    private final String memberName;
-    private final LocalDateTime createdAt;
+    private   final String requestId;
+    private  final String memberName;
+    private  final LocalDateTime createdAt;
 
     public LibraryRequest(String requestId, String memberName, LocalDateTime createdAt)
     {

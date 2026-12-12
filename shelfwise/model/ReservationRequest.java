@@ -1,51 +1,70 @@
 package shelfwise.model;
 
 import java.math.BigDecimal;
+import java.time.LocalDateTime;
 import java.util.Map;
+import java.util.Objects;
 
 public class ReservationRequest extends LibraryRequest
 {
+    private static final BigDecimal RESERVATION_FEE = new BigDecimal(1.50);
+    private Book book;
+
+
+    public ReservationRequest(String requestId, String memberName, Book book) {
+        super(requestId, memberName);
+        Objects.requireNonNull(book, "Book cannot be null");
+        this.book = book;
+    }
+
+    public ReservationRequest(String requestId, String memberName, LocalDateTime createdAt, Book book)
+    {
+        super(requestId, memberName,createdAt);
+        Objects.requireNonNull(book, "Book cannot be null");
+        this.book = book;
+
+    }
+
+    public Book getBook()
+    {
+        return book;
+    }
 
     @Override
     public Map<Book, Integer> getRequiredCopies() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'getRequiredCopies'");
+        return Map.of(book, 1);
     }
 
     @Override
     public BigDecimal getFee() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'getFee'");
+        return RESERVATION_FEE;
     }
 
     @Override
     public DeskType getDeskType() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'getDeskType'");
+        return DeskType.RESERVATION;
     }
 
     @Override
     public String getRequestType() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'getRequestType'");
+        return "RESERVATION";
     }
 
     @Override
     public void applyInventoryChange(InventoryManager inventory) throws InsufficientCopiesException {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'applyInventoryChange'");
+        Objects.requireNonNull(inventory, "Inventory cannot be null");
+        inventory.removeCopies(getRequiredCopies());
+        
     }
 
     @Override
     public String getSummary() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'getSummary'");
+        return "Reserve '" + book.title()+"'";
     }
 
     @Override
     public String toSaveString() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'toSaveString'");
+        return "REQUEST;RESERVATION;"+ get_requestId() + ";" + get_memberName() + ";" + book.isbn();
     }
     
 }
