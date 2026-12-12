@@ -19,19 +19,19 @@ public record Book(
         {  //because we use Hashmap we cannot let invali data in
             throw new IllegalArgumentException("ISBN cannot be blank!");
         }
-        isbn.trim();
+        isbn = isbn.trim();
         Objects.requireNonNull(title, "Title cannot be null.");
         if (title.isBlank()) 
         { 
             throw new IllegalArgumentException("Title cannot be blank!");
         }
-        title.trim();
+        title = title.trim();
         Objects.requireNonNull(author, "Author cannot be null.");
         if (author.isBlank()) 
         { 
             throw new IllegalArgumentException("Author cannot be blank!");
         }
-        author.trim();
+        author = author.trim();
 
         Objects.requireNonNull(genre, "Genre cannot be null.");
         Objects.requireNonNull(price, "Price cannot be null.");
