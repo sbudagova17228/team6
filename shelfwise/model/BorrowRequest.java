@@ -8,8 +8,8 @@ import java.util.Objects;
 public class BorrowRequest extends LibraryRequest
 {
 
-    private static final BigDecimal SERVICE_FEE = new BigDecimal(2.00);
-    private Book book;
+    private static final BigDecimal SERVICE_FEE = new BigDecimal("2.00");
+    private final Book book;
 
 
     public BorrowRequest(String requestId, String memberName, Book book) {

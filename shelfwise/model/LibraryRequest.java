@@ -20,7 +20,7 @@ public abstract class LibraryRequest
         }
         this.requestId= requestId.trim();
         Objects.requireNonNull(memberName, "Member name cannot be null");
-        if(requestId.isBlank())
+        if(memberName.isBlank())
         {
             throw new IllegalArgumentException("Member name cannot be blank");
         }

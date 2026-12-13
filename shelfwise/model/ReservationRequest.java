@@ -7,8 +7,8 @@ import java.util.Objects;
 
 public class ReservationRequest extends LibraryRequest
 {
-    private static final BigDecimal RESERVATION_FEE = new BigDecimal(1.50);
-    private Book book;
+    private static final BigDecimal RESERVATION_FEE = new BigDecimal("1.50");
+    private final Book book;
 
 
     public ReservationRequest(String requestId, String memberName, Book book) {

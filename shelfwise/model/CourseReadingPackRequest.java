@@ -11,8 +11,8 @@ import java.util.stream.Collectors;
 public class CourseReadingPackRequest extends LibraryRequest
 {
 
-   private static final BigDecimal PACK_FEE = new BigDecimal(5.00);
-    private List<Book> books;
+    private static final BigDecimal PACK_FEE = new BigDecimal("5.00");
+    private final List<Book> books;
 
 
     public CourseReadingPackRequest(String requestId, String memberName, List<Book> books) {
@@ -21,15 +21,21 @@ public class CourseReadingPackRequest extends LibraryRequest
         if(books.isEmpty()){
             throw new IllegalArgumentException("Books cannot be empty, there should be at least one book");
         }
+        for (Book book : books) {
+            Objects.requireNonNull(book, "Book cannot be null");
+        }
         this.books = List.copyOf(books);
     }
 
-    public CourseReadingPackRequest(String requestId, String memberName, LocalDateTime createdAt, Book book)
+    public CourseReadingPackRequest(String requestId, String memberName, LocalDateTime createdAt, List<Book> books)
     {
         super(requestId, memberName,createdAt);
         Objects.requireNonNull(books, "Book cannot be null");
         if(books.isEmpty()){
             throw new IllegalArgumentException("Books cannot be empty, there should be at least one book");
+        }
+        for (Book book : books) {
+            Objects.requireNonNull(book, "Book cannot be null");
         }
         this.books = List.copyOf(books);
 

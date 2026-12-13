@@ -18,10 +18,15 @@ public class InventoryManager {
         if(initialbudget.compareTo(BigDecimal.ZERO)<0){
             throw new IllegalArgumentException("Budget cannot be negative");
         }
-        initialbudget.setScale(2, RoundingMode.HALF_UP);
+        this.budget = initialbudget.setScale(2, RoundingMode.HALF_UP);
     }
     //getter for our private budget
     public BigDecimal GetBudget()
+    {
+        return budget;
+    }
+
+    public BigDecimal getBudget()
     {
         return budget;
     }
@@ -30,12 +35,23 @@ public class InventoryManager {
 
     public boolean hasCopies(Map<Book,Integer> needed)
     {
+        Objects.requireNonNull(needed, "Needed copies cannot be null");
         for(Map.Entry<Book,Integer> entry : needed.entrySet())
         {
             Book book = entry.getKey();
-            int copiesRequested = entry.getValue();
+            Integer requestedCopies = entry.getValue();
+            if(book == null) {
+                throw new IllegalArgumentException("Book cannot be null");
+            }
+            if(requestedCopies == null) {
+                throw new IllegalArgumentException("Copies requested cannot be null");
+            }
+            int copiesRequested = requestedCopies;
+            if(copiesRequested < 0) {
+                throw new IllegalArgumentException("Copies requested cannot be negative");
+            }
             int copiesInStock = inventory.getOrDefault(book, 0);
-            if(copiesRequested<copiesInStock)
+            if(copiesRequested>copiesInStock)
             {
                 return false; //not enough copies
             }
@@ -107,9 +123,19 @@ public class InventoryManager {
        
     }
 
+    public int getAvailableCopies(Book book)
+    {
+        return GetAvailableCopies(book);
+    }
+
     public Map<Book,Integer> getInverntorySnapshot()
     {
         return Map.copyOf(inventory); //unmodifiable version of inventory, work with this
+    }
+
+    public Map<Book,Integer> getInventorySnapshot()
+    {
+        return getInverntorySnapshot();
     }
 
     public void restoreState(Map<Book,Integer> newInventory, BigDecimal newBudget)
@@ -129,7 +155,7 @@ public class InventoryManager {
             {
                 throw new IllegalArgumentException("Book cannot be null");
             }
-            else if(copies == null || copies > 0)
+            else if(copies == null || copies < 0)
             {
                 throw new IllegalArgumentException("Copies cannot be null or negative");
             }
@@ -139,7 +165,5 @@ public class InventoryManager {
         budget = newBudget.setScale(2, RoundingMode.HALF_UP);
 
     }
-
-
 
 }

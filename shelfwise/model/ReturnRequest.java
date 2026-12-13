@@ -8,9 +8,9 @@ import java.util.Objects;
 
 public class ReturnRequest extends LibraryRequest
 {
-    private static final BigDecimal LATE_FEE = new BigDecimal(0.50);
+    private static final BigDecimal LATE_FEE = new BigDecimal("0.50");
     private final int late_days;
-    private Book book;
+    private final Book book;
 
 
     public ReturnRequest(String requestId, String memberName, Book book, int late_days) {
@@ -74,7 +74,7 @@ public class ReturnRequest extends LibraryRequest
     @Override
     public String getSummary() {
         if(late_days>0){
-            return "Return '" + book.title()+"'" + late_days + "days late";
+            return "Return '" + book.title()+"' " + late_days + " days late";
         }
         return "Return '" + book.title()+"'";
     }
