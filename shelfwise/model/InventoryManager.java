@@ -166,4 +166,25 @@ public class InventoryManager {
 
     }
 
+    //sample data i generated for running tests
+    public static InventoryManager createDefault() {
+    InventoryManager manager = new InventoryManager(new BigDecimal("300.00"));
+
+    Book b1 = new Book("978-0132350884", "Clean Code", "Robert C. Martin", Genre.COMPUTER_SCIENCE, new BigDecimal("42.00"));
+    Book b2 = new Book("978-0134685991", "Effective Java", "Joshua Bloch", Genre.COMPUTER_SCIENCE, new BigDecimal("48.00"));
+    Book b3 = new Book("978-0374533557", "Thinking, Fast and Slow", "Daniel Kahneman", Genre.PSYCHOLOGY, new BigDecimal("18.50"));
+    Book b4 = new Book("978-0062316097", "Sapiens", "Yuval Noah Harari", Genre.HISTORY, new BigDecimal("22.00"));
+    Book b5 = new Book("978-0441172719", "Dune", "Frank Herbert", Genre.FICTION, new BigDecimal("16.00"));
+    Book b6 = new Book("978-0525559474", "The Midnight Library", "Matt Haig", Genre.LITERATURE, new BigDecimal("15.00"));
+
+    manager.addCopies(b1, 3);
+    manager.addCopies(b2, 2);
+    manager.addCopies(b3, 4);
+    manager.addCopies(b4, 2);
+    manager.addCopies(b5, 5);
+    manager.addCopies(b6, 1);
+
+    return manager;
+}
+
 }
