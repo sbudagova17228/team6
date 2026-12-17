@@ -1,7 +1,7 @@
 package shelfwise.io;
 
-import shelfwise.engine.LibraryEngine;
 import shelfwise.model.*;
+import shelfwise.service.LibraryEngine;
 
 import java.io.*;
 import java.math.BigDecimal;
@@ -11,14 +11,14 @@ public class StatePersistenceManager {
 
     private static final String SEP = ";";
 
-    public void save(String filePath, LibraryEngine engine, InventoryManager inventory) throws IOException {
+    public void save(String filePath, LibraryEngine engine) throws IOException {
         try (BufferedWriter writer = new BufferedWriter(new FileWriter(filePath))) {
             // 1. Save BUDGET
-            writer.write("BUDGET" + SEP + inventory.getBudget().toPlainString());
+            writer.write("BUDGET" + SEP + engine.getBudget().toPlainString());
             writer.newLine();
 
             // 2. Save every BOOK with its copy count
-            for (Map.Entry<Book, Integer> entry : inventory.getInventorySnapshot().entrySet()) {
+            for (Map.Entry<Book, Integer> entry : engine.getInventorySnapshot().entrySet()) {
                 Book b = entry.getKey();
                 int copies = entry.getValue();
                 writer.write(String.join(SEP,
@@ -34,20 +34,20 @@ public class StatePersistenceManager {
             }
 
             // 3. Save every REQUEST in exact FIFO order using Member 1's toSaveString()
-            for (LibraryRequest req : engine.getPendingRequests()) {
+            for (LibraryRequest req : engine.getPendingSnapshot()) {
                 writer.write(req.toSaveString());
                 writer.newLine();
             }
         }
     }
 
-    public void load(String filePath, LibraryEngine engine, InventoryManager inventory)
+    public void load(String filePath, LibraryEngine engine)
             throws IOException, CorruptedSaveFileException {
 
         BigDecimal tempBudget = null;
         Map<Book, Integer> tempCatalog = new LinkedHashMap<>();
         Map<String, Book> booksByIsbn = new HashMap<>();
-        Queue<LibraryRequest> tempQueue = new ArrayDeque<>();
+        List<LibraryRequest> tempQueue = new ArrayList<>();
 
         try (BufferedReader reader = new BufferedReader(new FileReader(filePath))) {
             String line;
@@ -116,9 +116,8 @@ public class StatePersistenceManager {
             throw new CorruptedSaveFileException("Missing BUDGET record in save file.");
         }
 
-        // Transactional commit: only replace live state once the entire file parses cleanly
-        inventory.restoreState(tempCatalog, tempBudget);
-        engine.restoreQueue(tempQueue);
+        // Transactional commit via Ayaz's LibraryEngine.restoreState(...)
+        engine.restoreState(tempCatalog, tempBudget, tempQueue);
     }
 
     private LibraryRequest parseRequest(String[] parts, Map<String, Book> booksByIsbn, int lineNum)
