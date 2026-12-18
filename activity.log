@@ -74,3 +74,32 @@
 [2026-12-18 16:32:56] [WARNING] Queue is full (30). Request #R-0070 from Elvin R. was turned away.
 [2026-12-18 16:33:01] [WARNING] Queue is full (30). Request #R-0071 from Aysel M. was turned away.
 [2026-12-18 16:33:04] [INFO] Library closed. Request generator stopped.
+[2026-12-18 16:41:40] [INFO] Library opened. Request generator started.
+[2026-12-18 16:41:44] [INFO] New Request: Course reading pack : Thinking, Fast and Slow , Effective Java (Leyla H.)
+[2026-12-18 16:41:45] [INFO] Processed #R-0001 READING_PACK (Leyla H.) at Academic Services Desk: Course reading pack : Thinking, Fast and Slow , Effective Java. Budget +$5.00
+[2026-12-18 16:41:45] [WARNING] Process requested, but the queue is empty.
+[2026-12-18 16:41:46] [WARNING] Process requested, but the queue is empty.
+[2026-12-18 16:41:47] [WARNING] Process requested, but the queue is empty.
+[2026-12-18 16:41:48] [WARNING] Process requested, but the queue is empty.
+[2026-12-18 16:41:48] [INFO] New Request: Reserve 'Clean Code' (Rashad B.)
+[2026-12-18 16:41:48] [INFO] Processed #R-0002 RESERVATION (Rashad B.) at Reservation Desk: Reserve 'Clean Code'. Budget +$1.50
+[2026-12-18 16:41:49] [WARNING] Process requested, but the queue is empty.
+[2026-12-18 16:41:50] [WARNING] Process requested, but the queue is empty.
+[2026-12-18 16:41:52] [INFO] New Request: Course reading pack : Clean Code , Dune , Sapiens (Leyla H.)
+[2026-12-18 16:41:55] [INFO] New Request: Borrow 'Dune' (Nigar A.)
+[2026-12-18 16:42:00] [INFO] New Request: Course reading pack : Clean Code , The Midnight Library (Elvin R.)
+[2026-12-18 16:42:05] [INFO] New Request: Course reading pack : Dune , Thinking, Fast and Slow (Kamran T.)
+[2026-12-18 16:42:10] [INFO] New Request: Reserve 'Thinking, Fast and Slow' (Murad K.)
+[2026-12-18 16:42:15] [INFO] New Request: Borrow 'Clean Code' (Rashad B.)
+[2026-12-18 16:42:19] [INFO] New Request: Return 'Sapiens' (Nigar A.)
+[2026-12-18 16:42:23] [INFO] New Request: Reserve 'Clean Code' (Murad K.)
+[2026-12-18 16:42:27] [INFO] New Request: Return 'Dune' (Nigar A.)
+[2026-12-18 16:42:31] [INFO] New Request: Return 'The Midnight Library' (Rashad B.)
+[2026-12-18 16:42:35] [INFO] New Request: Borrow 'Effective Java' (Elvin R.)
+[2026-12-18 16:42:40] [INFO] New Request: Course reading pack : Sapiens , Clean Code (Murad K.)
+[2026-12-18 16:42:45] [INFO] New Request: Return 'Dune' (Kamran T.)
+[2026-12-18 16:42:49] [INFO] New Request: Course reading pack : The Midnight Library , Clean Code , Sapiens (Rashad B.)
+[2026-12-18 16:42:52] [INFO] New Request: Reserve 'Sapiens' (Murad K.)
+[2026-12-18 16:42:56] [INFO] New Request: Course reading pack : The Midnight Library , Sapiens (Leyla H.)
+[2026-12-18 16:43:01] [INFO] New Request: Course reading pack : Effective Java , Sapiens , Thinking, Fast and Slow (Kamran T.)
+[2026-12-18 16:43:01] [INFO] Library closed. Request generator stopped.
