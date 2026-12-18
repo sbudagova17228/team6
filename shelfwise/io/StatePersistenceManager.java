@@ -1,11 +1,10 @@
 package shelfwise.io;
 
-import shelfwise.model.*;
-import shelfwise.service.LibraryEngine;
-
 import java.io.*;
 import java.math.BigDecimal;
 import java.util.*;
+import shelfwise.model.*;
+import shelfwise.service.LibraryEngine;
 
 public class StatePersistenceManager {
 
