@@ -1,11 +1,10 @@
 package shelfwise.ui;
 
+import java.io.IOException;
 import shelfwise.io.CorruptedSaveFileException;
 import shelfwise.io.StatePersistenceManager;
 import shelfwise.model.InventoryManager;
 import shelfwise.service.LibraryEngine;
-
-import java.io.IOException;
 
 public class Main {
 

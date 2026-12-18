@@ -103,3 +103,11 @@
 [2026-12-18 16:42:56] [INFO] New Request: Course reading pack : The Midnight Library , Sapiens (Leyla H.)
 [2026-12-18 16:43:01] [INFO] New Request: Course reading pack : Effective Java , Sapiens , Thinking, Fast and Slow (Kamran T.)
 [2026-12-18 16:43:01] [INFO] Library closed. Request generator stopped.
+[2026-12-18 17:45:04] [INFO] Library opened. Request generator started.
+[2026-12-18 17:45:08] [INFO] New Request: Borrow 'Effective Java' (Leyla H.)
+[2026-12-18 17:45:11] [INFO] New Request: Return 'Effective Java' 3 days late (Murad K.)
+[2026-12-18 17:45:12] [INFO] Library closed. Request generator stopped.
+[2026-12-18 17:45:24] [INFO] State restored: 2 books, 3 pending requests, budget $300.00
+[2026-12-18 17:45:24] [INFO] Library opened. Request generator started.
+[2026-12-18 17:45:28] [INFO] New Request: Course reading pack : Clean Code , Effective Java (Gunel S.)
+[2026-12-18 17:45:32] [INFO] Library closed. Request generator stopped.
